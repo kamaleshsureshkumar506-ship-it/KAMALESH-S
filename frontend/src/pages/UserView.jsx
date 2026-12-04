@@ -516,7 +516,7 @@ export default function UserView({
                   <button className="ghost-btn" onClick={() => safeOpen('https://youtube.com/@tamilpoetkamal')}>
                     <YoutubeOutlined /> YouTube
                   </button>
-                  <button className="ghost-btn" onClick={() => safeOpen('https://www.instagram.com/tamilpoet_kamal_yt')}>
+                  <button className="ghost-btn" onClick={() => safeOpen('https://www.instagram.com/tamilpoet_kamal')}>
                     <InstagramOutlined style={{ color: '#E4405F' }} /> Instagram
                   </button>
                 </div>
@@ -611,7 +611,7 @@ export default function UserView({
                   <button
                     className="ember-btn"
                     style={{ background: 'linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045)', boxShadow: '0 8px 22px rgba(225, 48, 108, 0.4)' }}
-                    onClick={() => safeOpen('https://www.instagram.com/tamilpoet_kamal_yt')}
+                    onClick={() => safeOpen('https://www.instagram.com/tamilpoet_kamal')}
                   >
                     <InstagramOutlined /> Instagram
                   </button>
@@ -685,7 +685,7 @@ export default function UserView({
               <h4>இணைப்புகள்</h4>
               <ul>
                 <li><a onClick={() => safeOpen('https://youtube.com/@tamilpoetkamal')}>YouTube — @tamilpoetkamal</a></li>
-                <li><a onClick={() => safeOpen('https://www.instagram.com/tamilpoet_kamal_yt')}><InstagramOutlined style={{ color: '#E4405F', marginRight: 4 }} /> Instagram</a></li>
+                <li><a onClick={() => safeOpen('https://www.instagram.com/tamilpoet_kamal')}><InstagramOutlined style={{ color: '#E4405F', marginRight: 4 }} /> Instagram</a></li>
               </ul>
             </div>
           </div>
