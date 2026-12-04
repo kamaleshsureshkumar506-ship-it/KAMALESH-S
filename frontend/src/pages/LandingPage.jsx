@@ -37,8 +37,8 @@ export default function LandingPage({ onUserLogin }) {
               <ReadOutlined />
             </div>
             <div className="landing-btn-text">
-              <span className="landing-btn-label">பயனர்</span>
-              <span className="landing-btn-sub">User Access</span>
+              <span className="landing-btn-label">கவிதைகள் வாசிக்க</span>
+              <span className="landing-btn-sub">READ POEMS</span>
             </div>
             <ArrowLeftOutlined className="landing-btn-lock" style={{ transform: 'rotate(180deg)' }} />
           </button>
