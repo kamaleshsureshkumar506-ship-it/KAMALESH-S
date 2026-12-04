@@ -1,0 +1,574 @@
+﻿* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy-900: #0d1a30;
+  --navy-800: #132745;
+  --navy-700: #1d3a63;
+  --navy-600: #26508f;
+  --navy-500: #3a6bb0;
+  --blue-400: #6c99d6;
+  --ember-600: #d06a24;
+  --ember-500: #e07f2e;
+  --ember-400: #ef9c4e;
+  --ember-300: #f8c183;
+  --ember-soft: #fdf0e2;
+  --porcelain: #f3f6fa;
+  --card: #ffffff;
+  --ink: #1a2639;
+  --ink-soft: #5b6b80;
+  --hairline: #e3e8f0;
+  --accent: var(--ember-500);
+  --accent-hover: var(--ember-600);
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+#root, .ant-layout {
+  overflow-x: hidden;
+  max-width: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Noto Sans Tamil', 'Noto Serif Tamil', sans-serif !important;
+  background: var(--porcelain);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   ADMIN DASHBOARD â€” RESPONSIVE STYLES
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+/* Admin Header */
+.admin-portal-header {
+  padding: 0 24px;
+  line-height: inherit;
+  height: auto !important;
+  min-height: 72px;
+}
+
+.admin-portal-header-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  padding: 10px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.admin-portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.admin-portal-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #132745;
+  border: 2px solid #ef9c4e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef9c4e;
+  font-family: 'Noto Serif Tamil', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.admin-portal-brand-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-portal-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  font-family: 'Noto Serif Tamil', serif;
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.admin-portal-sub {
+  color: #ef9c4e;
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.admin-portal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.admin-header-home-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+}
+
+.admin-header-logout-btn {
+  border-radius: 8px !important;
+}
+
+@media (max-width: 768px) {
+  .admin-portal-header {
+    padding: 12px 16px !important;
+  }
+  .admin-portal-header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    min-height: unset;
+    padding: 0;
+  }
+  .admin-portal-brand {
+    width: 100%;
+  }
+  .admin-portal-title {
+    font-size: 1rem;
+  }
+  .admin-portal-header-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .admin-header-home-btn,
+  .admin-header-logout-btn {
+    width: 100%;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 38px !important;
+    font-size: 0.85rem !important;
+    padding: 0 8px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-portal-header-actions {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* Admin Content Layout */
+.admin-portal-content {
+  padding: 24px 20px;
+  max-width: 1360px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .admin-portal-content {
+    padding: 14px 12px !important;
+  }
+}
+
+/* Admin Dashboard Stat Cards */
+.admin-stats-row {
+  margin-bottom: 24px;
+}
+
+.admin-stat-card {
+  border-radius: 14px !important;
+  border: 1px solid #e8decb !important;
+  background: #fff;
+  height: 100%;
+}
+
+.admin-stat-card .ant-card-body {
+  padding: 18px 20px;
+}
+
+.admin-stat-card .ant-statistic-title {
+  font-size: 0.85rem;
+  color: #68778d;
+  margin-bottom: 4px;
+}
+
+.admin-stat-card .ant-statistic-content {
+  font-family: 'Noto Serif Tamil', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.admin-security-status-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+}
+
+.admin-security-title {
+  font-size: 0.82rem;
+  color: #68778d;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 576px) {
+  .admin-stats-row {
+    margin-bottom: 16px;
+  }
+  .admin-stat-card .ant-card-body {
+    padding: 12px 14px !important;
+  }
+  .admin-stat-card .ant-statistic-title {
+    font-size: 0.78rem;
+    margin-bottom: 2px;
+  }
+  .admin-stat-card .ant-statistic-content {
+    font-size: 1.35rem;
+  }
+  .admin-security-status-inner {
+    min-height: 48px;
+    gap: 10px;
+  }
+}
+
+/* Admin Controls Bar */
+.admin-controls-bar {
+  background: #fff;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid #eee1d4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-controls-inputs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 280px;
+}
+
+.admin-controls-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-search-input {
+  width: 240px;
+  border-radius: 8px !important;
+}
+
+.admin-category-select {
+  width: 170px;
+}
+
+.admin-btn-secondary {
+  border-radius: 8px !important;
+}
+
+.admin-btn-primary {
+  border-radius: 8px !important;
+  background: linear-gradient(135deg, #e07f2e, #b81f12) !important;
+  border-color: #e07f2e !important;
+  font-weight: 600 !important;
+}
+
+@media (max-width: 768px) {
+  .admin-controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .admin-controls-inputs {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+  }
+  .admin-search-input {
+    width: 100% !important;
+  }
+  .admin-category-select {
+    width: 100% !important;
+  }
+  .admin-controls-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 10px;
+  }
+  .admin-btn-secondary,
+  .admin-btn-primary {
+    width: 100% !important;
+    height: 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+/* Poem List View: Desktop Table vs. Mobile Cards */
+.admin-desktop-table-container {
+  display: block;
+}
+
+.admin-mobile-cards-container {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .admin-desktop-table-container {
+    display: none !important;
+  }
+  .admin-mobile-cards-container {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+}
+
+/* Mobile Poem Card */
+.admin-mobile-poem-card {
+  background: #fff;
+  border: 1px solid #eee1d4;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(13, 26, 48, 0.04);
+}
+
+.admin-mobile-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.admin-mobile-card-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-mobile-card-id {
+  color: #e07f2e;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.admin-mobile-card-likes {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #68778d;
+  font-size: 0.85rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.admin-mobile-card-body {
+  width: 100%;
+  min-width: 0;
+}
+
+.admin-mobile-card-title {
+  font-family: 'Noto Serif Tamil', serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1a2639;
+  line-height: 1.45;
+  margin-bottom: 4px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.admin-mobile-card-author {
+  font-size: 0.8rem;
+  color: #68778d;
+}
+
+.admin-mobile-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid #f3ece4;
+}
+
+.admin-mobile-btn-edit,
+.admin-mobile-btn-delete {
+  width: 100%;
+  border-radius: 8px !important;
+  height: 38px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.88rem !important;
+}
+
+.admin-mobile-pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 8px 0;
+  width: 100%;
+}
+
+.admin-mobile-pagination-wrapper .ant-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.admin-modal-footer,
+.admin-modal-action-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+/* Admin Poem Modal Save Changes Button */
+button.ant-btn.admin-poem-save-btn,
+.admin-poem-save-btn {
+  border-radius: 8px !important;
+  font-family: 'Noto Sans Tamil', sans-serif !important;
+  font-weight: 600 !important;
+  height: 42px !important;
+  min-width: 140px;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Enabled State â€” High Specificity Orange/Red Gradient with White Text */
+button.ant-btn.admin-poem-save-btn.enabled,
+button.ant-btn-primary.admin-poem-save-btn.enabled,
+.admin-modal-action-footer button.ant-btn.admin-poem-save-btn.enabled,
+.admin-modal-action-footer button.ant-btn-primary.admin-poem-save-btn.enabled,
+.admin-poem-save-btn.enabled {
+  background: linear-gradient(135deg, #e07f2e, #b81f12) !important;
+  background-color: #e07f2e !important;
+  background-image: linear-gradient(135deg, #e07f2e, #b81f12) !important;
+  border-color: #e07f2e !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(224, 127, 46, 0.35) !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+}
+
+button.ant-btn.admin-poem-save-btn.enabled > span,
+button.ant-btn-primary.admin-poem-save-btn.enabled > span,
+.admin-modal-action-footer button.ant-btn.admin-poem-save-btn.enabled > span,
+.admin-poem-save-btn.enabled > span {
+  color: #ffffff !important;
+}
+
+button.ant-btn.admin-poem-save-btn.enabled:hover,
+button.ant-btn.admin-poem-save-btn.enabled:focus,
+button.ant-btn-primary.admin-poem-save-btn.enabled:hover,
+button.ant-btn-primary.admin-poem-save-btn.enabled:focus,
+.admin-modal-action-footer button.ant-btn.admin-poem-save-btn.enabled:hover,
+.admin-modal-action-footer button.ant-btn.admin-poem-save-btn.enabled:focus,
+.admin-poem-save-btn.enabled:hover,
+.admin-poem-save-btn.enabled:focus {
+  background: linear-gradient(135deg, #ef9c4e, #c02416) !important;
+  background-color: #ef9c4e !important;
+  background-image: linear-gradient(135deg, #ef9c4e, #c02416) !important;
+  border-color: #ef9c4e !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(224, 127, 46, 0.45) !important;
+  transform: translateY(-1px);
+}
+
+/* Disabled State â€” High Specificity Muted Gray Background (NO pointer-events: none) */
+button.ant-btn.admin-poem-save-btn.disabled,
+button.ant-btn.admin-poem-save-btn[disabled],
+button.ant-btn.admin-poem-save-btn:disabled,
+button.ant-btn-primary.admin-poem-save-btn.disabled,
+button.ant-btn-primary.admin-poem-save-btn[disabled],
+button.ant-btn-primary.admin-poem-save-btn:disabled,
+.admin-modal-action-footer button.ant-btn.admin-poem-save-btn.disabled,
+.admin-modal-action-footer button.ant-btn.admin-poem-save-btn[disabled],
+.admin-modal-action-footer button.ant-btn.admin-poem-save-btn:disabled,
+.admin-modal-action-footer button.ant-btn-primary.admin-poem-save-btn.disabled,
+.admin-modal-action-footer button.ant-btn-primary.admin-poem-save-btn[disabled],
+.admin-modal-action-footer button.ant-btn-primary.admin-poem-save-btn:disabled,
+.admin-poem-save-btn.disabled,
+.admin-poem-save-btn[disabled] {
+  background: #f0ede8 !important;
+  background-color: #f0ede8 !important;
+  background-image: none !important;
+  border-color: #ddd7cf !important;
+  color: #a8a199 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  opacity: 0.8 !important;
+}
+
+button.ant-btn.admin-poem-save-btn.disabled > span,
+button.ant-btn.admin-poem-save-btn[disabled] > span,
+button.ant-btn-primary.admin-poem-save-btn.disabled > span,
+button.ant-btn-primary.admin-poem-save-btn[disabled] > span,
+.admin-modal-action-footer button.ant-btn.admin-poem-save-btn.disabled > span,
+.admin-poem-save-btn.disabled > span,
+.admin-poem-save-btn[disabled] > span {
+  color: #a8a199 !important;
+}
+
+@media (max-width: 500px) {
+  .admin-modal-footer,
+  .admin-modal-action-footer {
+    flex-direction: column-reverse;
+  }
+  .admin-modal-footer > button,
+  .admin-modal-action-footer .ant-btn {
+    width: 100% !important;
+  }
+}
+

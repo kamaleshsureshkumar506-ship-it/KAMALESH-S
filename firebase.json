@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "dist",
+    "public": "frontend/dist",
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -14,7 +14,8 @@
     ]
   },
   "firestore": {
-    "rules": "firestore.rules"
+    "rules": "database/firestore.rules",
+    "indexes": "database/firestore.indexes.json"
   },
   "emulators": {
     "firestore": {
