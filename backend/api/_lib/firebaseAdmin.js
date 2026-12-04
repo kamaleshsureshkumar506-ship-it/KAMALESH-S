@@ -40,6 +40,7 @@ export function getFirebaseAdminDb() {
 
   const rawCredentials = process.env.FIREBASE_SERVICE_ACCOUNT;
   if (!rawCredentials || !rawCredentials.trim()) {
+    console.error('FIREBASE_SERVICE_ACCOUNT: missing or empty');
     throw new Error('Server configuration error: FIREBASE_SERVICE_ACCOUNT is required for privileged admin operations.');
   }
 
@@ -47,16 +48,24 @@ export function getFirebaseAdminDb() {
   try {
     serviceAccount = JSON.parse(rawCredentials);
   } catch (err) {
+    console.error('FIREBASE_SERVICE_ACCOUNT: invalid JSON');
     throw new Error('Server configuration error: FIREBASE_SERVICE_ACCOUNT contains invalid JSON.');
   }
 
-  if (
-    typeof serviceAccount !== 'object' ||
-    serviceAccount === null ||
-    !serviceAccount.project_id ||
-    !serviceAccount.client_email ||
-    !serviceAccount.private_key
-  ) {
+  if (typeof serviceAccount !== 'object' || serviceAccount === null) {
+    console.error('FIREBASE_SERVICE_ACCOUNT: JSON must be an object');
+    throw new Error('Server configuration error: FIREBASE_SERVICE_ACCOUNT is missing required credentials (project_id, client_email, or private_key).');
+  }
+  if (!serviceAccount.project_id) {
+    console.error('FIREBASE_SERVICE_ACCOUNT: JSON missing project_id');
+    throw new Error('Server configuration error: FIREBASE_SERVICE_ACCOUNT is missing required credentials (project_id, client_email, or private_key).');
+  }
+  if (!serviceAccount.client_email) {
+    console.error('FIREBASE_SERVICE_ACCOUNT: JSON missing client_email');
+    throw new Error('Server configuration error: FIREBASE_SERVICE_ACCOUNT is missing required credentials (project_id, client_email, or private_key).');
+  }
+  if (!serviceAccount.private_key) {
+    console.error('FIREBASE_SERVICE_ACCOUNT: JSON missing private_key');
     throw new Error('Server configuration error: FIREBASE_SERVICE_ACCOUNT is missing required credentials (project_id, client_email, or private_key).');
   }
 

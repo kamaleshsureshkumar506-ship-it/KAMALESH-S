@@ -101,7 +101,7 @@ export default async function handler(req, res) {
       csrfToken
     });
   } catch (error) {
-    console.error('Login handler error:', error);
+    console.error('Login handler error:', error?.message || 'Unknown error');
     return res.status(500).json({ error: 'Internal server error' });
   }
 }

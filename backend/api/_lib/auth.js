@@ -52,14 +52,38 @@ export function isValidSessionSecret(secret) {
  * - No hardcoded fallback value is permitted.
  * - Fails securely with an explicit server configuration error if missing or invalid.
  */
+function getSessionSecretFailureReason(secret) {
+  const trimmed = secret.trim();
+  if (Buffer.byteLength(trimmed, 'utf8') < 32) {
+    return 'must be at least 32 bytes';
+  }
+  if (/^(.)\1+$/.test(trimmed)) {
+    return 'repeated single-character secret is not allowed';
+  }
+  if (new Set(trimmed).size < 8) {
+    return 'insufficient character variety (minimum 8 distinct characters)';
+  }
+  const lower = trimmed.toLowerCase();
+  if (
+    lower.includes('placeholder') ||
+    lower.includes('changeme') ||
+    lower.includes('tamil-kavithai-super-secret')
+  ) {
+    return 'insecure placeholder or legacy default rejected';
+  }
+  return 'invalid secret';
+}
+
 export function getSessionSecret() {
   const secret = process.env.ADMIN_SESSION_SECRET;
 
   if (!secret || !secret.trim()) {
+    console.error('ADMIN_SESSION_SECRET: missing or empty');
     throw new Error('Server configuration error: ADMIN_SESSION_SECRET environment variable is not configured.');
   }
 
   if (!isValidSessionSecret(secret)) {
+    console.error(`ADMIN_SESSION_SECRET: ${getSessionSecretFailureReason(secret)}`);
     throw new Error('Server configuration error: ADMIN_SESSION_SECRET is invalid or too weak (at least 32 bytes of cryptographic randomness required).');
   }
 
@@ -112,16 +136,35 @@ export function getAdminPasswordHashDiagnostic(rawHash = process.env.ADMIN_PASSW
  * Validate that both critical auth environment variables are configured and meet strength requirements.
  * Throws explicit server configuration errors if either is missing or invalid.
  */
+function getPasswordHashFailureReason(rawHash) {
+  const trimmed = String(rawHash).trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"') && trimmed.length >= 2) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'") && trimmed.length >= 2)
+  ) {
+    return 'must not be wrapped in quotes';
+  }
+  if (trimmed.startsWith('\\$')) {
+    return 'contains escaped dollar signs';
+  }
+  const match = trimmed.match(/^\$2[aby]\$([0-9]{2})\$[./A-Za-z0-9]{53}$/);
+  if (match) {
+    const cost = parseInt(match[1], 10);
+    if (cost < 10 || cost > 31) {
+      return 'insecure cost factor (minimum cost 10 required)';
+    }
+  }
+  return 'not a valid bcrypt hash';
+}
+
 export function validateAuthConfig() {
   const hash = process.env.ADMIN_PASSWORD_HASH;
   if (!hash || !hash.trim()) {
+    console.error('ADMIN_PASSWORD_HASH: missing or empty');
     throw new Error('Server configuration error: ADMIN_PASSWORD_HASH environment variable is not configured.');
   }
   if (!isValidAdminPasswordHash(hash)) {
-    const diag = getAdminPasswordHashDiagnostic(hash);
-    console.warn(
-      `[AUTH DIAGNOSTIC] ADMIN_PASSWORD_HASH validation failed: rawLen=${diag.rawLength}, trimmedLen=${diag.trimmedLength}, prefix="${diag.safePrefix}", quoteWrapped=${diag.isQuoteWrapped}, escapedDollar=${diag.hasEscapedDollar}, validFormat=${diag.isValidBcryptFormat}`
-    );
+    console.error(`ADMIN_PASSWORD_HASH: ${getPasswordHashFailureReason(hash)}`);
     throw new Error('Server configuration error: ADMIN_PASSWORD_HASH is invalid or uses an insecure cost factor (minimum cost 10 required).');
   }
 
@@ -156,14 +199,12 @@ export async function verifyAdminPassword(plaintext) {
   const targetHash = process.env.ADMIN_PASSWORD_HASH;
 
   if (!targetHash || !targetHash.trim()) {
+    console.error('ADMIN_PASSWORD_HASH: missing or empty');
     throw new Error('Server configuration error: ADMIN_PASSWORD_HASH environment variable is not configured.');
   }
 
   if (!isValidAdminPasswordHash(targetHash)) {
-    const diag = getAdminPasswordHashDiagnostic(targetHash);
-    console.warn(
-      `[AUTH DIAGNOSTIC] ADMIN_PASSWORD_HASH validation failed: rawLen=${diag.rawLength}, trimmedLen=${diag.trimmedLength}, prefix="${diag.safePrefix}", quoteWrapped=${diag.isQuoteWrapped}, escapedDollar=${diag.hasEscapedDollar}, validFormat=${diag.isValidBcryptFormat}`
-    );
+    console.error(`ADMIN_PASSWORD_HASH: ${getPasswordHashFailureReason(targetHash)}`);
     throw new Error('Server configuration error: ADMIN_PASSWORD_HASH is invalid or uses an insecure cost factor (minimum cost 10 required).');
   }
 
