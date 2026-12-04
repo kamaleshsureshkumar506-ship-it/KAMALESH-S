@@ -1,0 +1,137 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper Functions for Validation ──
+
+    // 1. Verifies that a like update is strictly +1 or -1, never arbitrary,
+    // safely handling documents where the likes field was previously missing or non-integer.
+    function isValidLikeUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && 'likes' in request.resource.data
+        && request.resource.data.likes is int
+        && request.resource.data.likes >= 0
+        && (
+          (('likes' in resource.data && resource.data.likes is int)
+            && (request.resource.data.likes == resource.data.likes + 1 || request.resource.data.likes == resource.data.likes - 1))
+          || (!('likes' in resource.data) && request.resource.data.likes == 1)
+          || (('likes' in resource.data && !(resource.data.likes is int)) && request.resource.data.likes == 1)
+        );
+    }
+
+    // 2. Validates that an individual comment map conforms strictly to schema
+    // and prevents admin role impersonation.
+    function isValidComment(c) {
+      return c is map
+        && c.keys().hasOnly(['id', 'author', 'text', 'date', 'role'])
+        && c.keys().hasAll(['id', 'author', 'text', 'date', 'role'])
+        && c.id is int
+        && c.author is string
+        && c.author.size() >= 1
+        && c.author.size() <= 50
+        && c.text is string
+        && c.text.size() >= 1
+        && c.text.size() <= 1000
+        && c.role is string
+        && c.role == 'user' // strictly forbid admin role spoofing
+        && c.date is string
+        && c.date.size() >= 1
+        && c.date.size() <= 40;
+    }
+
+    // 3. Verifies comment append ordering, exact history preservation, and duplicate prevention.
+    // Guaranteed safe against out-of-bounds indexing:
+    // Called ONLY after verifying newComments is a non-empty list (size >= 1).
+    function isCommentAppendValid(newComments) {
+      let newComment = newComments[newComments.size() - 1];
+      let hasPrevComments = 'comments' in resource.data
+        && resource.data.comments is list
+        && resource.data.comments.size() > 0;
+
+      // Exact order preservation:
+      // If previous comments exist, newComments must equal previous comments + [newComment]
+      // If no previous comments exist (or previous list was empty), newComments must have exactly 1 comment
+      let isOrderPreserved = hasPrevComments
+        ? (newComments == resource.data.comments.concat([newComment]))
+        : (newComments.size() == 1);
+
+      // Duplicate prevention:
+      // If previous comments exist:
+      // - newComment must not match any existing comment map in the history
+      // - newComment must not repeat the immediately preceding comment's author & text
+      let isNotDuplicate = hasPrevComments
+        ? (
+            !resource.data.comments.hasAny([newComment])
+            && !(resource.data.comments[resource.data.comments.size() - 1].author == newComment.author
+                 && resource.data.comments[resource.data.comments.size() - 1].text == newComment.text)
+          )
+        : true;
+
+      return isOrderPreserved && isValidComment(newComment) && isNotDuplicate;
+    }
+
+    // 4. Main gate for comment updates:
+    // Strictly requires comments-only diff, list type, size between 1 and 100 entries.
+    // Empty comment lists (size == 0) and non-list updates fail here immediately with false.
+    function isValidCommentAppend() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['comments'])
+        && 'comments' in request.resource.data
+        && request.resource.data.comments is list
+        && request.resource.data.comments.size() >= 1
+        && request.resource.data.comments.size() <= 100
+        && isCommentAppendValid(request.resource.data.comments);
+    }
+
+    // ── Poems Collection (kavithaigal) ──
+    match /kavithaigal/{poemId} {
+      // 1. Preserve public poem reading
+      allow read: if true;
+
+      // 2. Block all direct poem creation and deletion
+      // Privileged operations must go through authenticated Admin API via Firebase Admin SDK
+      allow create, delete: if false;
+
+      // 3. Prevent arbitrary modification of poem metadata
+      // Public visitors can ONLY increment/decrement likes by 1, or append a validated user comment.
+      // All core metadata (title, content, author, category, image, featured, youtubeUrl, id) is immutable.
+      allow update: if isValidLikeUpdate() || isValidCommentAppend();
+    }
+
+    // ── Categories Collection ──
+    match /categories/{categoryId} {
+      // Public visitors can read categories
+      allow read: if true;
+
+      // Restrict category creation, modification and deletion strictly to authorized Admin SDK
+      allow create, update, delete: if false;
+    }
+
+    // ── Public Guestbook / Feedback Collection ──
+    match /guestbook/{entryId} {
+      // Public visitors can read guestbook entries
+      allow read: if true;
+
+      // Strictly validated guestbook entry creation with anti-abuse limits
+      allow create: if request.resource.data.keys().hasAll(['id', 'author', 'text', 'date'])
+                    && request.resource.data.keys().hasOnly(['id', 'author', 'text', 'date', 'role'])
+                    && request.resource.data.author is string
+                    && request.resource.data.author.size() >= 2
+                    && request.resource.data.author.size() <= 50
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() >= 3
+                    && request.resource.data.text.size() <= 1000
+                    && (!('role' in request.resource.data) || request.resource.data.role == 'user')
+                    && (request.resource.data.id is int || (request.resource.data.id is string && request.resource.data.id.size() <= 64))
+                    && request.resource.data.date is string
+                    && request.resource.data.date.size() <= 40;
+
+      // Guestbook entries cannot be edited or deleted by visitors
+      allow update, delete: if false;
+    }
+
+    // ── Catch-All Default Deny: Deny access to all unspecified collections ──
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
